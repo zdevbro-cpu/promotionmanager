@@ -7,36 +7,44 @@ type LayoutProps = {
 };
 
 const navItems = [
-  { to: "/performance", label: "실적 입력(앱)" },
-  { to: "/promotions", label: "프로모션 조건" },
-  { to: "/", label: "현황" },
+  { to: "/dashboard", label: "대시보드" },
+  { to: "/promotions", label: "생성(조건입력)" },
+  { to: "/performance", label: "실적입력" },
 ];
 
 export default function Layout({ title, children }: LayoutProps) {
   return (
-    <div className="min-h-screen">
-      <header className="bg-gradient-to-r from-brand-900 to-brand-500 text-white shadow-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-          <h1 className="text-xl font-bold">프로모션매니저</h1>
-          <nav className="flex gap-2">
-            {navItems.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                className={({ isActive }) =>
-                  `rounded-md px-3 py-2 text-sm ${isActive ? "bg-white/20" : "hover:bg-white/10"}`
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
-          </nav>
+    <div className="min-h-screen bg-slate-100">
+      <div className="mx-auto min-h-screen max-w-6xl px-3 py-4 sm:px-4 sm:py-5">
+        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <header className="border-b border-slate-200 bg-white px-4 py-3 sm:px-6">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h1 className="text-xl font-extrabold tracking-tight text-teal-700 sm:text-2xl">{title}</h1>
+                <p className="mt-1 text-sm text-slate-500">프로모션매니저</p>
+              </div>
+              <nav className="flex flex-wrap gap-2">
+                {navItems.map((item) => (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    className={({ isActive }) =>
+                      `rounded-xl border px-3 py-2 text-sm font-semibold transition ${
+                        isActive
+                          ? "border-teal-600 bg-teal-50 text-teal-700"
+                          : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                      }`
+                    }
+                  >
+                    {item.label}
+                  </NavLink>
+                ))}
+              </nav>
+            </div>
+          </header>
+          <main className="p-4 sm:p-6">{children}</main>
         </div>
-      </header>
-      <main className="mx-auto max-w-6xl p-4">
-        <h2 className="mb-4 text-2xl font-semibold text-slate-800">{title}</h2>
-        {children}
-      </main>
+      </div>
     </div>
   );
 }

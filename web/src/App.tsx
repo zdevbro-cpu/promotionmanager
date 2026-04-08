@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useState } from "react";
+﻿import { FormEvent, useEffect, useState } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import {
   GoogleAuthProvider,
@@ -18,9 +18,9 @@ function FirebaseSetupScreen() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-slate-50 p-4">
       <div className="w-full max-w-lg rounded-xl border border-amber-300 bg-white p-6 shadow-lg">
-        <h1 className="text-2xl font-bold text-slate-800">프로모션매니저</h1>
+        <h1 className="text-2xl font-bold text-slate-800">프로모션매니저 설정 오류</h1>
         <p className="mt-3 text-sm text-slate-700">
-          Firebase 설정을 읽지 못해서 화면을 중단했습니다.
+          Firebase 설정값을 확인하지 못해 화면을 시작할 수 없습니다.
         </p>
         <p className="mt-2 rounded-md bg-amber-50 p-3 text-sm text-amber-900">{firebaseError}</p>
       </div>
@@ -62,14 +62,14 @@ function LoginScreen() {
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full rounded-md border border-slate-300 p-2"
+            className="w-full rounded-md border border-slate-300 p-3"
             placeholder="이메일"
           />
           <input
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full rounded-md border border-slate-300 p-2"
+            className="w-full rounded-md border border-slate-300 p-3"
             placeholder="비밀번호"
           />
           <button
@@ -146,10 +146,10 @@ export default function App() {
         </button>
       </div>
       <Routes>
-        <Route path="/" element={<PerformancePage user={user} />} />
-        <Route path="/performance" element={<PerformancePage user={user} />} />
-        <Route path="/promotions" element={<PromotionPage />} />
+        <Route path="/" element={<Navigate to="/dashboard" replace />} />
         <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/performance" element={<PerformancePage user={user} />} />
+        <Route path="/promotions" element={<PromotionPage user={user} />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       {appUser && (
