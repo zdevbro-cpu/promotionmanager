@@ -1,0 +1,14 @@
+﻿{
+  "name": "promotionmanager",
+  "private": true,
+  "workspaces": [
+    "web",
+    "functions"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace web run dev",
+    "build:web": "npm --workspace web run build",
+    "dev:functions": "npm --workspace functions run serve",
+    "deploy": "firebase deploy"
+  }
+}
